@@ -1,0 +1,99 @@
+# Haskell/Cabal specific files and directories
+
+# Compiled Object files
+*.o
+*.hi
+*.dyn_o
+*.dyn_hi
+*.p_hi
+*.p_o
+
+# GHC temporary files
+.ghc.environment.*
+
+# Cabal build directory
+dist/
+dist-newstyle/
+cabal-dev/
+.cabal-sandbox/
+cabal.sandbox.config
+*.prof
+*.aux
+*.hp
+*.eventlog
+.stack-work/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Cabal project files (backup)
+cabal.project.local
+cabal.project.local~
+.ghc.environment*
+
+# Stack files
+stack.yaml.lock
+
+# Temporary files
+.DS_Store
+Thumbs.db
+
+# Editor backups
+*~
+*.bak
+*.tmp
+
+# Log files
+*.log
+
+# Local configuration
+config/local.yaml
+.env
+.env.local
+
+# Test coverage
+.hpc/
+*.tix
+
+# Profiling
+*.prof
+*.ps
+*.hp
+
+# Documentation build
+docs/
+doc/
+
+# Package tarballs
+*.tar.gz
+
+# Build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Haddock documentation
+haddock/
+haddock-*.tar.gz
+
+# Tags
+tags
+TAGS
+
+# Local Haskell environment
+.ghci_history
+.ghci
+
+# Development databases/caches
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary build directories
+tmp/
+temp/

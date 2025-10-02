@@ -1,0 +1,12 @@
+packages: .
+
+source-repository-package
+    type: git
+    location: https://github.com/oliverjgoldstein/Mol-Rep-Haskell-Bayes
+    tag: main
+
+-- Allow newer versions of dependencies
+allow-newer:
+    *:base,
+    *:bytestring,
+    *:text

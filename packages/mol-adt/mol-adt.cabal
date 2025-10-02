@@ -1,0 +1,115 @@
+cabal-version:      3.0
+name:               mol-adt
+version:            0.1.0.0
+synopsis:           Molecular ADT Service for ChimiaDAO
+description:        Type-safe molecular representation and validation service
+                    using algebraic data types for on-chain verifiable chemistry.
+                    Integrates with mol-rep-haskell-bayes for formal molecular modeling.
+homepage:           https://github.com/chimiadao/catalyst-usecase-concept
+license:            Apache-2.0
+license-file:       LICENSE
+author:             ChimiaDAO Team
+maintainer:         team@chimiadao.org
+category:           Chemistry, Science, Web
+build-type:         Simple
+extra-doc-files:    README.md
+
+common warnings
+    ghc-options: -Wall
+
+library
+    import:           warnings
+    exposed-modules:  MolADT.Types,
+                      MolADT.Parser,
+                      MolADT.Validation,
+                      MolADT.Properties,
+                      MolADT.Reaction,
+                      MolADT.API,
+                      MolADT.Cache,
+                      MolADT.Config
+    build-depends:    base >= 4.13 && < 4.21,
+                      text >= 1.2.5.0,
+                      bytestring >= 0.11.0.0,
+                      aeson >= 2.0.0.0,
+                      servant >= 0.19,
+                      servant-server >= 0.19,
+                      wai >= 3.2.0,
+                      warp >= 3.3.0,
+                      http-types >= 0.12,
+                      containers >= 0.6.0.0,
+                      stm >= 2.5.0.0,
+                      time >= 1.11.0.0,
+                      scientific >= 0.3.7.0,
+                      vector >= 0.12.0.0,
+                      unordered-containers >= 0.2.17.0,
+                      hashable >= 1.4.0.0,
+                      transformers >= 0.5.6.0,
+                      mtl >= 2.2.2,
+                      wai-cors >= 0.2.7,
+                      massiv >= 1.0.0.0,
+                      megaparsec >= 9.0,
+                      statistics,
+                      parallel,
+                      random,
+                      temporary,
+                      chemalgprog
+    hs-source-dirs:   src
+    default-language: Haskell2010
+    default-extensions: OverloadedStrings,
+                        DeriveGeneric,
+                        DeriveAnyClass,
+                        GeneralizedNewtypeDeriving,
+                        TypeApplications,
+                        DataKinds,
+                        TypeOperators,
+                        FlexibleInstances,
+                        FlexibleContexts,
+                        MultiParamTypeClasses,
+                        FunctionalDependencies,
+                        GADTs,
+                        RankNTypes,
+                        ScopedTypeVariables,
+                        StandaloneDeriving
+
+executable mol-adt-service
+    import:           warnings
+    main-is:          Main.hs
+    build-depends:    base >= 4.16 && < 5,
+                      mol-adt,
+                      warp >= 3.3.0,
+                      servant-server >= 0.19,
+                      wai >= 3.2.0,
+                      wai-cors >= 0.2.7,
+                      text >= 1.2.5.0,
+                      http-types >= 0.12
+    hs-source-dirs:   app
+    default-language: Haskell2010
+    default-extensions: OverloadedStrings
+
+test-suite mol-adt-test
+    import:           warnings
+    default-language: Haskell2010
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          Spec.hs
+    other-modules:    Test.MolADT.Types,
+                      Test.MolADT.Parser,
+                      Test.MolADT.Validation,
+                      Test.MolADT.Properties,
+                      Test.MolADT.API,
+                      Test.Integration
+    build-depends:    base >= 4.16 && < 5,
+                      mol-adt,
+                      tasty >= 1.4.0.0,
+                      tasty-hunit >= 0.10.0.0,
+                      tasty-quickcheck >= 0.10.0.0,
+                      QuickCheck >= 2.14.0.0,
+                      hspec >= 2.9.0.0,
+                      servant-client >= 0.19,
+                      http-client >= 0.7.0,
+                      aeson >= 2.0.0.0,
+                      text >= 1.2.5.0,
+                      bytestring >= 0.11.0.0
+    default-extensions: OverloadedStrings,
+                        DeriveGeneric,
+                        TypeApplications
