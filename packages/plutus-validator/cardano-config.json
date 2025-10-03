@@ -1,0 +1,21 @@
+{
+  "blockfrost": {
+    "preview": {
+      "api_key": "preview_REPLACE_WITH_YOUR_BLOCKFROST_API_KEY",
+      "base_url": "https://cardano-preview.blockfrost.io/api/v0"
+    },
+    "preprod": {
+      "api_key": "preprod_REPLACE_WITH_YOUR_BLOCKFROST_API_KEY",
+      "base_url": "https://cardano-preprod.blockfrost.io/api/v0"
+    },
+    "mainnet": {
+      "api_key": "mainnet_REPLACE_WITH_YOUR_BLOCKFROST_API_KEY",
+      "base_url": "https://cardano-mainnet.blockfrost.io/api/v0"
+    }
+  },
+  "network_settings": {
+    "timeout_seconds": 30,
+    "retry_attempts": 3,
+    "retry_delay_ms": 1000
+  }
+}

@@ -1,0 +1,130 @@
+cabal-version:      3.0
+name:               plutus-validator
+version:            0.1.0.0
+synopsis:           Plutus Validator Service for ChimiaDAO
+description:        Transaction building service that creates unsigned Cardano transactions
+                    with CIP-68 metadata for validated chemical reactions. Integrates with
+                    mol-adt service for chemical data and provides blockchain verification.
+homepage:           https://github.com/chimiadao/catalyst-usecase-concept
+license:            Apache-2.0
+license-file:       LICENSE
+author:             ChimiaDAO Team
+maintainer:         team@chimiadao.org
+category:           Blockchain, Chemistry, Web
+build-type:         Simple
+extra-doc-files:    README.md
+
+common warnings
+    ghc-options: -Wall
+
+library
+    import:           warnings
+    exposed-modules:  PlutusValidator.Types,
+                      PlutusValidator.Config,
+                      PlutusValidator.API,
+                      PlutusValidator.Client,
+                      PlutusValidator.Transaction,
+                      PlutusValidator.CIP68,
+                      PlutusValidator.Validator,
+                      PlutusValidator.Cardano,
+                      PlutusValidator.Storage
+    build-depends:    base >= 4.13 && < 4.21,
+                      text >= 1.2.5.0,
+                      bytestring >= 0.11.0.0,
+                      aeson >= 2.0.0.0,
+                      servant >= 0.19,
+                      servant-server >= 0.19,
+                      servant-client >= 0.19,
+                      wai >= 3.2.0,
+                      warp >= 3.3.0,
+                      http-types >= 0.12,
+                      http-client >= 0.7.0,
+                      containers >= 0.6.0.0,
+                      stm >= 2.5.0.0,
+                      time >= 1.11.0.0,
+                      scientific >= 0.3.7.0,
+                      vector >= 0.12.0.0,
+                      unordered-containers >= 0.2.17.0,
+                      hashable >= 1.4.0.0,
+                      transformers >= 0.5.6.0,
+                      mtl >= 2.2.2,
+                      wai-cors >= 0.2.7,
+                      wai-extra >= 3.1.0,
+                      cryptonite >= 0.30,
+                      regex-posix >= 0.96,
+                      -- HTTP client for Blockfrost API integration
+                      http-client-tls >= 0.3,
+                      http-conduit >= 2.3,
+                      network >= 3.0,
+                      -- JSON parsing for blockchain data
+                      lens >= 4.0,
+                      lens-aeson >= 1.0
+    hs-source-dirs:   src
+    default-language: Haskell2010
+    default-extensions: OverloadedStrings,
+                        DeriveGeneric,
+                        DeriveAnyClass,
+                        GeneralizedNewtypeDeriving,
+                        TypeApplications,
+                        DataKinds,
+                        TypeOperators,
+                        FlexibleInstances,
+                        FlexibleContexts,
+                        MultiParamTypeClasses,
+                        FunctionalDependencies,
+                        GADTs,
+                        RankNTypes,
+                        ScopedTypeVariables,
+                        StandaloneDeriving
+                        -- NoImplicitPrelude, -- Uncomment when using Plutus
+                        -- TemplateHaskell   -- Uncomment when using Plutus
+
+executable plutus-validator-service
+    import:           warnings
+    main-is:          Main.hs
+    build-depends:    base >= 4.16 && < 5,
+                      plutus-validator,
+                      warp >= 3.3.0,
+                      servant-server >= 0.19,
+                      wai >= 3.2.0,
+                      wai-cors >= 0.2.7,
+                      wai-extra >= 3.1.0,
+                      text >= 1.2.5.0,
+                      http-types >= 0.12
+    hs-source-dirs:   app
+    default-language: Haskell2010
+    default-extensions: OverloadedStrings
+
+test-suite plutus-validator-test
+    import:           warnings
+    default-language: Haskell2010
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          Spec.hs
+    other-modules:    Test.PlutusValidator.Types,
+                      Test.PlutusValidator.Config,
+                      Test.PlutusValidator.API,
+                      Test.PlutusValidator.CIP68,
+                      Test.PlutusValidator.Storage,
+                      Test.PlutusValidator.Transaction,
+                      Test.PlutusValidator.Validator,
+                      Test.PlutusValidator.Cardano,
+                      Test.Integration
+    build-depends:    base >= 4.16 && < 5,
+                      plutus-validator,
+                      tasty >= 1.4.0.0,
+                      tasty-hunit >= 0.10.0.0,
+                      tasty-quickcheck >= 0.10.0.0,
+                      QuickCheck >= 2.14.0.0,
+                      hspec >= 2.9.0.0,
+                      servant-client >= 0.19,
+                      http-client >= 0.7.0,
+                      aeson >= 2.0.0.0,
+                      text >= 1.2.5.0,
+                      bytestring >= 0.11.0.0,
+                      containers >= 0.6.0.0,
+                      time >= 1.11.0.0,
+                      scientific >= 0.3.7.0
+    default-extensions: OverloadedStrings,
+                        DeriveGeneric,
+                        TypeApplications
