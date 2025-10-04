@@ -1,0 +1,3 @@
+[submodule "packages/mol-adt/vendor/MolADT-Bayes"]
+	path = packages/mol-adt/vendor/MolADT-Bayes
+	url = https://github.com/oliverjgoldstein/MolADT-Bayes.git

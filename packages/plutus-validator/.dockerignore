@@ -17,7 +17,7 @@ docs/
 README*
 
 # Test files that aren't needed in production
-test/
+# test/  # Commented out - needed for Dockerfile build
 bench/
 examples/
 

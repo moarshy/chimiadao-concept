@@ -1,6 +1,6 @@
 # Multi-stage Docker build for Plutus Validator Service
 # Stage 1: Build stage with GHC and Cabal
-FROM ghc:9.6.7 as builder
+FROM haskell:9.6 as builder
 
 # Install system dependencies for building
 RUN apt-get update && apt-get install -y \
