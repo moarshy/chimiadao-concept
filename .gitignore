@@ -261,7 +261,7 @@ ipfs-data/
 # === Docker ===
 # Docker compose override files
 docker-compose.override.yml
-.dockerignore
+# Note: .dockerignore files should be tracked (they're part of build config)
 
 # === IDE & Editor files ===
 # Visual Studio Code

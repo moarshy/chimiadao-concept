@@ -1,0 +1,53 @@
+# Build artifacts
+dist-newstyle/
+.stack-work/
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+*.prof
+*.aux
+*.hp
+*.prof.html
+*.tmp
+
+# Documentation files
+*.md
+docs/
+README*
+
+# Test files that aren't needed in production
+test/
+bench/
+examples/
+
+# Development files
+.ghci
+.ghcid
+.hie/
+.hlint.yaml
+hlint.html
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Version control
+.git/
+.gitignore
+
+# Package management
+cabal.project.local
+dist/
+
+# Temporary files
+tmp/
+temp/
+*.log
+
+# Only include essential source and config files
+# src/ app/ and cabal files are included by default

@@ -1,0 +1,49 @@
+node_modules
+npm-debug.log*
+.npm
+
+# Next.js build output
+.next
+out
+
+# Environment files
+.env*.local
+
+# Development files
+.git
+.gitignore
+README.md
+
+# Testing
+coverage
+.nyc_output
+
+# Storybook
+storybook-static
+
+# Logs
+*.log
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Dependency directories
+node_modules/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
