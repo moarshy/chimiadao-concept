@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  /* Base colors */
+  --background: #ffffff;
+  --foreground: #171717;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --border: #e4e4e7;
+  --ring: #3b82f6;
+
+  /* Chemistry-specific colors */
+  --chemical-carbon: #2c2c2c;
+  --chemical-hydrogen: #ffffff;
+  --chemical-oxygen: #ff0000;
+  --chemical-nitrogen: #0000ff;
+  --chemical-sulfur: #ffff00;
+  --chemical-phosphorus: #ff8000;
+
+  /* Validation states */
+  --validation-success: #10b981;
+  --validation-warning: #f59e0b;
+  --validation-error: #ef4444;
+  --validation-pending: #6b7280;
+
+  /* Cardano brand colors */
+  --cardano-blue: #0033ad;
+  --cardano-light-blue: #3468dc;
+
+  /* Scientific interface colors */
+  --lab-equipment: #4b5563;
+  --molecular-bond: #374151;
+  --reaction-arrow: #059669;
+}
+
+@theme inline {
+  /* Base theme */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  /* Chemistry colors */
+  --color-chemical-carbon: var(--chemical-carbon);
+  --color-chemical-hydrogen: var(--chemical-hydrogen);
+  --color-chemical-oxygen: var(--chemical-oxygen);
+  --color-chemical-nitrogen: var(--chemical-nitrogen);
+  --color-chemical-sulfur: var(--chemical-sulfur);
+  --color-chemical-phosphorus: var(--chemical-phosphorus);
+
+  /* Validation states */
+  --color-success: var(--validation-success);
+  --color-warning: var(--validation-warning);
+  --color-error: var(--validation-error);
+  --color-pending: var(--validation-pending);
+
+  /* Cardano colors */
+  --color-cardano: var(--cardano-blue);
+  --color-cardano-light: var(--cardano-light-blue);
+
+  /* Scientific colors */
+  --color-lab: var(--lab-equipment);
+  --color-bond: var(--molecular-bond);
+  --color-reaction: var(--reaction-arrow);
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+  --font-mono: "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-scientific: "Times New Roman", serif;
+
+  /* Spacing for chemical layouts */
+  --space-molecule: 1rem;
+  --space-reaction: 2rem;
+  --space-formula: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --muted: #18181b;
+    --muted-foreground: #a1a1aa;
+    --border: #27272a;
+    --ring: #3b82f6;
+
+    /* Adjust chemical colors for dark mode */
+    --chemical-carbon: #d4d4d8;
+    --chemical-hydrogen: #f4f4f5;
+    --chemical-oxygen: #fca5a5;
+    --chemical-nitrogen: #93c5fd;
+    --chemical-sulfur: #fde047;
+    --chemical-phosphorus: #fdba74;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+/* Chemical formula styling */
+.chemical-formula {
+  font-family: var(--font-scientific);
+  font-variant: small-caps;
+}
+
+.subscript {
+  font-size: 0.75em;
+  vertical-align: sub;
+}
+
+.superscript {
+  font-size: 0.75em;
+  vertical-align: super;
+}
+
+/* Molecular structure visualization */
+.molecule-canvas {
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--background);
+}
+
+/* Loading states for chemical drawing */
+.ketcher-loading {
+  background: linear-gradient(90deg, var(--muted) 25%, transparent 37%, var(--muted) 63%);
+  background-size: 400% 100%;
+  animation: skeleton 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
