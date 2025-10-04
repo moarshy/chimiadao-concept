@@ -21,8 +21,7 @@ user_service = UserService()
 
 
 async def get_current_user_optional(
-    credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
-    request: Optional[Request] = None
+    credentials: Optional[HTTPAuthorizationCredentials] = Depends(security)
 ) -> Optional[User]:
     """Get current user from JWT token, but don't require authentication."""
     if not credentials or not credentials.credentials:
@@ -54,14 +53,13 @@ async def get_current_user_optional(
             "Invalid JWT token provided",
             error=str(e),
             token_prefix=credentials.credentials[:20] if credentials else None,
-            correlation_id=getattr(request.state, 'correlation_id', None) if request else None
+            correlation_id=None
         )
         return None
 
 
 async def get_current_user(
-    credentials: HTTPAuthorizationCredentials = Depends(security_required),
-    request: Optional[Request] = None
+    credentials: HTTPAuthorizationCredentials = Depends(security_required)
 ) -> User:
     """Get current user from JWT token, requiring authentication."""
     try:
@@ -84,7 +82,7 @@ async def get_current_user(
             "Invalid JWT token",
             error=str(e),
             token_prefix=credentials.credentials[:20],
-            correlation_id=getattr(request.state, 'correlation_id', None) if request else None
+            correlation_id=None
         )
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -118,7 +116,7 @@ async def get_current_user(
             "Failed to get user from database",
             user_id=str(user_id),
             error=str(e),
-            correlation_id=getattr(request.state, 'correlation_id', None) if request else None,
+            correlation_id=None,
             exc_info=True
         )
         raise HTTPException(

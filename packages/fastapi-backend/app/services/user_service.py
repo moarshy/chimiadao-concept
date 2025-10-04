@@ -1,7 +1,7 @@
 """User management service with authentication integration points."""
 
 from sqlalchemy.ext.asyncio import AsyncSession
-from typing import Optional, Dict, Any, List
+from typing import Optional, Dict, Any, List, Tuple
 import structlog
 import uuid
 from datetime import datetime, timedelta

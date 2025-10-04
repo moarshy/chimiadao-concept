@@ -29,17 +29,6 @@ async def get_user_profile(
 ) -> UserProfile:
     """Get current user's profile."""
     try:
-        # Log profile access
-            action=AuditAction.READ,
-            resource_type=AuditResource.USER,
-            description="User profile accessed",
-            user_id=current_user.id,
-            resource_id=current_user.id,
-            ip_address=request.client.host if request.client else None,
-            user_agent=request.headers.get("user-agent"),
-            correlation_id=getattr(request.state, 'correlation_id', None)
-        )
-
         return UserProfile(
             id=current_user.id,
             email=current_user.email,
@@ -83,21 +72,6 @@ async def get_user_profile_by_id(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="User not found"
             )
-
-        # Log profile access
-            action=AuditAction.READ,
-            resource_type=AuditResource.USER,
-            description=f"Admin accessed user profile: {user.email}",
-            user_id=current_user.id,
-            resource_id=user.id,
-            context={
-                "target_user_email": user.email,
-                "access_type": "admin_profile_view"
-            },
-            ip_address=request.client.host if request.client else None,
-            user_agent=request.headers.get("user-agent"),
-            correlation_id=getattr(request.state, 'correlation_id', None)
-        )
 
         return UserProfile(
             id=user.id,
@@ -160,21 +134,6 @@ async def update_user_profile(
                 detail="User not found"
             )
 
-        # Log profile update
-            action=AuditAction.UPDATE,
-            resource_type=AuditResource.USER,
-            description="User profile updated",
-            user_id=current_user.id,
-            resource_id=current_user.id,
-            context={
-                "updated_fields": list(update_data.keys()),
-                "profile_data": profile_data.model_dump(exclude_none=True)
-            },
-            ip_address=request.client.host if request.client else None,
-            user_agent=request.headers.get("user-agent"),
-            correlation_id=getattr(request.state, 'correlation_id', None)
-        )
-
         return UserProfile(
             id=updated_user.id,
             email=updated_user.email,
@@ -214,20 +173,6 @@ async def get_user_statistics(
     try:
         # Get user statistics from user service
         stats_data = await user_service.get_user_statistics_summary(current_user.id)
-
-        # Log stats access
-            action=AuditAction.READ,
-            resource_type=AuditResource.USER,
-            description="User statistics accessed",
-            user_id=current_user.id,
-            resource_id=current_user.id,
-            context={
-                "stats_type": "user_dashboard"
-            },
-            ip_address=request.client.host if request.client else None,
-            user_agent=request.headers.get("user-agent"),
-            correlation_id=getattr(request.state, 'correlation_id', None)
-        )
 
         # Convert to response model
         return UserStats(
@@ -281,20 +226,6 @@ async def search_users(
         # Perform search
         users = await user_service.search_users(search_params)
 
-        # Log user search
-            action=AuditAction.READ,
-            resource_type=AuditResource.USER,
-            description="User search performed",
-            user_id=current_user.id,
-            context={
-                "search_params": search_params,
-                "results_count": len(users)
-            },
-            ip_address=request.client.host if request.client else None,
-            user_agent=request.headers.get("user-agent"),
-            correlation_id=getattr(request.state, 'correlation_id', None)
-        )
-
         # Convert to response models (limited public info)
         return [
             UserProfile(
@@ -336,21 +267,6 @@ async def delete_user_account(
     try:
         # Deactivate user instead of hard delete
         await user_service.deactivate_user(current_user.id)
-
-        # Log account deletion
-            action=AuditAction.DELETE,
-            resource_type=AuditResource.USER,
-            description="User account deactivated (soft delete)",
-            user_id=current_user.id,
-            resource_id=current_user.id,
-            context={
-                "account_deletion_type": "soft_delete",
-                "email": current_user.email
-            },
-            ip_address=request.client.host if request.client else None,
-            user_agent=request.headers.get("user-agent"),
-            correlation_id=getattr(request.state, 'correlation_id', None)
-        )
 
         return JSONResponse(
             status_code=status.HTTP_200_OK,
@@ -399,22 +315,6 @@ async def reactivate_user(
                 detail="Failed to reactivate user"
             )
 
-        # Log account reactivation
-            action=AuditAction.UPDATE,
-            resource_type=AuditResource.USER,
-            description=f"Admin reactivated user account: {target_user.email}",
-            user_id=current_user.id,
-            resource_id=target_user.id,
-            context={
-                "action_type": "account_reactivation",
-                "target_user_email": target_user.email,
-                "admin_user_email": current_user.email
-            },
-            ip_address=request.client.host if request.client else None,
-            user_agent=request.headers.get("user-agent"),
-            correlation_id=getattr(request.state, 'correlation_id', None)
-        )
-
         return JSONResponse(
             status_code=status.HTTP_200_OK,
             content={
@@ -459,21 +359,6 @@ async def list_all_users_admin(
 
         # Perform search
         users = await user_service.search_users(search_params)
-
-        # Log admin user list access
-            action=AuditAction.READ,
-            resource_type=AuditResource.USER,
-            description="Admin accessed user list",
-            user_id=current_user.id,
-            context={
-                "search_params": search_params,
-                "results_count": len(users),
-                "include_inactive": include_inactive
-            },
-            ip_address=request.client.host if request.client else None,
-            user_agent=request.headers.get("user-agent"),
-            correlation_id=getattr(request.state, 'correlation_id', None)
-        )
 
         # Convert to response models (full admin info)
         return [
