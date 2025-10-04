@@ -1,0 +1,67 @@
+[project]
+name = "fastapi-backend"
+version = "0.1.0"
+description = "ChimiaDAO FastAPI Backend Service - On-Chain Verifiable Chemistry Orchestrator"
+readme = "README.md"
+authors = [
+    { name = "moarshy", email = "marshath@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    # FastAPI and ASGI server
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+
+    # Database and ORM
+    "sqlmodel>=0.0.14",
+    "alembic>=1.12.0",
+    "psycopg2-binary>=2.9.8",
+    "asyncpg>=0.29.0",
+
+    # HTTP clients and async
+    "httpx>=0.25.2",
+    "aiofiles>=23.2.1",
+
+    # Authentication and security
+    "python-jose[cryptography]>=3.3.0",
+    "python-multipart>=0.0.6",
+    "bcrypt>=4.1.0",
+
+    # Data validation and serialization
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+
+    # IPFS integration
+    "ipfshttpclient>=0.8.0a2",
+
+    # Logging
+    "structlog>=23.2.0",
+
+    # Configuration and utilities
+    "python-dotenv>=1.0.0",
+    "tenacity>=8.2.3"
+]
+
+[project.optional-dependencies]
+dev = [
+    # Testing
+    "pytest>=7.4.3",
+    "pytest-asyncio>=0.21.1",
+    "pytest-cov>=4.1.0",
+    "httpx>=0.25.2",
+
+    # Code quality
+    "ruff>=0.1.6",
+    "mypy>=1.7.1",
+    "black>=23.11.0",
+
+    # Development tools
+    "pre-commit>=3.5.0"
+]
+
+[project.scripts]
+fastapi-backend = "app.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
