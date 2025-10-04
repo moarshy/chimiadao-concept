@@ -341,7 +341,7 @@ logs/
 # Environment files
 .env
 .env.*
-!.env.example
+!.env.sample
 
 # Local configuration
 config/local.*

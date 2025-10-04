@@ -12,8 +12,8 @@ services:
       POSTGRES_USER: chimia
       POSTGRES_PASSWORD: chimia
       POSTGRES_DB: chimiadao_dev
-    ports:
-      - "5432:5432"
+    # ports:
+    #   - "5432:5432"  # Removed: Only internal services need DB access
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./scripts/db-init:/docker-entrypoint-initdb.d
@@ -32,9 +32,9 @@ services:
     environment:
       - IPFS_PROFILE=server
     ports:
-      - "4001:4001"     # IPFS swarm port
-      - "5001:5001"     # IPFS API port
-      - "8080:8080"     # IPFS gateway port
+      # - "4001:4001"   # Removed: IPFS swarm port not needed externally
+      - "5001:5001"     # IPFS API port (for development/debugging)
+      - "8080:8080"     # IPFS gateway port (alternative access)
     volumes:
       - ipfs_data:/data/ipfs
       - ./scripts/ipfs-config:/container-init.d
@@ -52,8 +52,8 @@ services:
       context: ./packages/mol-adt
       dockerfile: Dockerfile
     container_name: chimiadao-mol-adt
-    ports:
-      - "3002:3002"
+    # ports:
+    #   - "3002:3002"  # Removed: Only fastapi-backend needs access
     environment:
       - PORT=3002
       - LOG_LEVEL=INFO
@@ -74,8 +74,8 @@ services:
       context: ./packages/plutus-validator
       dockerfile: Dockerfile
     container_name: chimiadao-plutus-validator
-    ports:
-      - "3001:3001"
+    # ports:
+    #   - "3001:3001"  # Removed: Only fastapi-backend needs access
     environment:
       - PORT=3001
       - LOG_LEVEL=INFO
