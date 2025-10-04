@@ -1,0 +1,55 @@
+# Docker Compose override for development
+# Extends base docker-compose.yml with development-specific settings
+
+version: '3.8'
+
+services:
+  # FastAPI Backend - Development overrides
+  fastapi-backend:
+    environment:
+      # Enable hot reload and debugging
+      - RELOAD=true
+      - DEBUG=true
+      - ENABLE_METRICS=true
+    volumes:
+      # Mount source code for hot reload
+      - ./packages/fastapi-backend:/app:cached
+      # Exclude virtual environment from host
+      - fastapi_backend_venv:/app/.venv
+
+  # Next.js Frontend - Development overrides
+  frontend:
+    environment:
+      - NEXT_DEV=true
+    volumes:
+      # Mount source code for hot reload
+      - ./packages/frontend:/app:cached
+      # Exclude node_modules from host
+      - frontend_node_modules:/app/node_modules
+    command: ["bun", "dev"]
+
+  # PostgreSQL - Development overrides
+  postgres:
+    environment:
+      # Enable query logging for development
+      - POSTGRES_LOG_STATEMENT=all
+      - POSTGRES_LOG_MIN_DURATION_STATEMENT=0
+    volumes:
+      # Mount init scripts for sample data
+      - ./scripts/db-init:/docker-entrypoint-initdb.d:ro
+
+  # IPFS - Development overrides
+  ipfs:
+    environment:
+      # Enable CORS for local development
+      - IPFS_API_CORS_ORIGIN=["http://localhost:3000", "http://127.0.0.1:3000"]
+    volumes:
+      # Mount IPFS configuration
+      - ./scripts/ipfs-config:/container-init.d:ro
+
+# Additional volumes for development
+volumes:
+  fastapi_backend_venv:
+    driver: local
+  frontend_node_modules:
+    driver: local
