@@ -27,7 +27,7 @@ ENV PYTHONPATH="/app"
 FROM base AS dependencies
 
 # Copy project files for dependency resolution
-COPY pyproject.toml uv.lock ./
+COPY pyproject.toml uv.lock README.md ./
 
 # Install dependencies into virtual environment
 RUN uv sync --frozen --no-dev

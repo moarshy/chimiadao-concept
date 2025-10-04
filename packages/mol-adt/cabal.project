@@ -1,5 +1,5 @@
 packages: .
-          vendor/MolADT-Bayes
+         vendor/MolADT-Bayes
 
 -- Allow newer versions of dependencies
 allow-newer:

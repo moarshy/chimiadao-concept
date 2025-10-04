@@ -15,9 +15,10 @@ RUN apt-get update && apt-get install -y \
 # Set working directory
 WORKDIR /build
 
-# Copy cabal project configuration files first for dependency caching
+# Copy cabal project configuration files and vendor dependencies first
 COPY cabal.project ./
 COPY mol-adt.cabal ./
+COPY vendor/ ./vendor/
 
 # Update cabal and install dependencies (cached layer)
 RUN cabal update
@@ -28,7 +29,6 @@ RUN cabal build --dependencies-only --enable-tests --enable-benchmarks
 COPY src/ ./src/
 COPY app/ ./app/
 COPY test/ ./test/
-COPY vendor/ ./vendor/
 
 # Build the project
 RUN cabal build mol-adt-service

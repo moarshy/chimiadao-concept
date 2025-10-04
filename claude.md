@@ -110,7 +110,7 @@ docker compose down
 ## Important References
 
 - **Academic Foundation**: arXiv:2501.13633 - "Representation of Molecules via Algebraic Data Types"
-- **Implementation Library**: [Mol-Rep-Haskell-Bayes](https://github.com/oliverjgoldstein/Mol-Rep-Haskell-Bayes)
+- **Implementation Library**: [MolADT-Bayes](https://github.com/oliverjgoldstein/MolADT-Bayes)
 - **Open Reaction Database**: [ORD Schema](https://github.com/open-reaction-database/ord-schema)
 - **License**: Apache 2.0 for all components
 

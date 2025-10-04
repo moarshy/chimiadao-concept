@@ -176,8 +176,8 @@ queryAddressUTxOs nodeConfig address = do
   else do
     result <- try $ do
       req <- createBlockfrostRequest nodeConfig ("addresses/" <> address <> "/utxos")
-      response <- httpJSON req
-      return $ getResponseBody response :: Value
+      response <- httpJSON req :: IO (Response Value)
+      return $ getResponseBody response
 
     case result of
       Left (ex :: SomeException) ->
@@ -282,8 +282,8 @@ getProtocolParameters :: CardanoNodeConfig -> IO (Either Text ProtocolParameters
 getProtocolParameters nodeConfig = do
   result <- try $ do
     req <- createBlockfrostRequest nodeConfig "epochs/latest/parameters"
-    response <- httpJSON req
-    return $ getResponseBody response :: Value
+    response <- httpJSON req :: IO (Response Value)
+    return $ getResponseBody response
 
   case result of
     Left (ex :: SomeException) ->
