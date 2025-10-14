@@ -2,11 +2,12 @@
 # Using Debian-based image instead of Alpine to avoid glibc/musl conflicts with native modules
 FROM oven/bun:1.1.29-debian AS base
 
-# Install build dependencies for native modules
+# Install build dependencies for native modules and curl for health checks
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
     make \
     g++ \
+    curl \
     && rm -rf /var/lib/apt/lists/*
 
 # Set working directory
