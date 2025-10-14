@@ -1,6 +1,6 @@
 # Multi-stage Docker build for Plutus Validator Service
 # Stage 1: Build stage with GHC and Cabal
-FROM haskell:9.6 as builder
+FROM haskell:9.6 AS builder
 
 # Install system dependencies for building
 RUN apt-get update && apt-get install -y \
@@ -37,7 +37,7 @@ RUN find /build/dist-newstyle -name "plutus-validator-service" -type f -executab
     -exec cp {} /build/plutus-validator-service \;
 
 # Stage 2: Runtime stage with minimal base image
-FROM debian:bookworm-slim as runtime
+FROM debian:bookworm-slim AS runtime
 
 # Install runtime dependencies
 RUN apt-get update && apt-get install -y \

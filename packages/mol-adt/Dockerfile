@@ -1,6 +1,6 @@
 # Multi-stage Docker build for Mol-ADT Service
 # Stage 1: Build stage with GHC and Cabal
-FROM haskell:9.6 as builder
+FROM haskell:9.6 AS builder
 
 # Install system dependencies for building
 RUN apt-get update && apt-get install -y \
@@ -38,7 +38,7 @@ RUN find /build/dist-newstyle -name "mol-adt-service" -type f -executable \
     -exec cp {} /build/mol-adt-service \;
 
 # Stage 2: Runtime stage with minimal base image
-FROM debian:bookworm-slim as runtime
+FROM debian:bookworm-slim AS runtime
 
 # Install runtime dependencies
 RUN apt-get update && apt-get install -y \

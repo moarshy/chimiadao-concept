@@ -68,7 +68,7 @@ docs/_build/
 *.temp
 
 # Development files
-README.md
+# README.md is needed by pyproject.toml for package metadata
 docker-compose*.yml
 Dockerfile*
 
