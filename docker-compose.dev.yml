@@ -1,8 +1,6 @@
 # Docker Compose override for development
 # Extends base docker-compose.yml with development-specific settings
 
-version: '3.8'
-
 services:
   # FastAPI Backend - Development overrides
   fastapi-backend:
@@ -43,9 +41,9 @@ services:
     environment:
       # Enable CORS for local development
       - IPFS_API_CORS_ORIGIN=["http://localhost:3000", "http://127.0.0.1:3000"]
-    volumes:
-      # Mount IPFS configuration
-      - ./scripts/ipfs-config:/container-init.d:ro
+    # volumes:
+      # TODO: Fix IPFS init script mounting issue
+      # - ./scripts/ipfs-config:/container-init.d:ro
 
 # Additional volumes for development
 volumes:

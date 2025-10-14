@@ -1,8 +1,6 @@
 # ChimiaDAO Development Environment
 # Complete microservices stack for on-chain verifiable chemistry platform
 
-version: '3.8'
-
 services:
   # PostgreSQL Database
   postgres:
@@ -37,7 +35,8 @@ services:
       - "8080:8080"     # IPFS gateway port (alternative access)
     volumes:
       - ipfs_data:/data/ipfs
-      - ./scripts/ipfs-config:/container-init.d
+      # TODO: Fix IPFS init script mounting issue
+      # - ./scripts/ipfs-config:/container-init.d
     healthcheck:
       test: ["CMD-SHELL", "ipfs id || exit 1"]
       interval: 30s
@@ -80,6 +79,12 @@ services:
       - PORT=3001
       - LOG_LEVEL=INFO
       - CARDANO_NETWORK=testnet
+      # Fix Unicode encoding issues
+      - LANG=C.UTF-8
+      - LC_ALL=C.UTF-8
+      # Blockfrost API key for Cardano testnet access
+      # Get your API key from https://blockfrost.io/
+      - BLOCKFROST_API_KEY=${BLOCKFROST_API_KEY:-placeholder-key-for-development}
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
       interval: 30s
@@ -118,6 +123,9 @@ services:
       - ENVIRONMENT=development
       - DEBUG=true
       - LOG_LEVEL=INFO
+
+      # UV package manager cache
+      - UV_CACHE_DIR=/app/.cache/uv
 
       # Security (development only)
       - SECRET_KEY=dev-secret-key-not-for-production-use-only

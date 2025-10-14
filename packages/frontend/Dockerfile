@@ -1,8 +1,13 @@
 # Frontend service using Bun for package management and Next.js for production
-FROM oven/bun:1.1.29-alpine AS base
+# Using Debian-based image instead of Alpine to avoid glibc/musl conflicts with native modules
+FROM oven/bun:1.1.29-debian AS base
 
-# Install Python and build tools needed for native dependencies
-RUN apk add --no-cache python3 make g++
+# Install build dependencies for native modules
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 \
+    make \
+    g++ \
+    && rm -rf /var/lib/apt/lists/*
 
 # Set working directory
 WORKDIR /app
