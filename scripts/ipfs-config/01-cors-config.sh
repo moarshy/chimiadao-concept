@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 # IPFS CORS Configuration for ChimiaDAO Development
 
 set -e

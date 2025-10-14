@@ -41,9 +41,9 @@ services:
     environment:
       # Enable CORS for local development
       - IPFS_API_CORS_ORIGIN=["http://localhost:3000", "http://127.0.0.1:3000"]
-    # volumes:
-      # TODO: Fix IPFS init script mounting issue
-      # - ./scripts/ipfs-config:/container-init.d:ro
+    volumes:
+      # Mount IPFS configuration
+      - ./scripts/ipfs-config:/container-init.d:ro
 
 # Additional volumes for development
 volumes:

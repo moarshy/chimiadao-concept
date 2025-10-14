@@ -35,8 +35,7 @@ services:
       - "8080:8080"     # IPFS gateway port (alternative access)
     volumes:
       - ipfs_data:/data/ipfs
-      # TODO: Fix IPFS init script mounting issue
-      # - ./scripts/ipfs-config:/container-init.d
+      - ./scripts/ipfs-config:/container-init.d
     healthcheck:
       test: ["CMD-SHELL", "ipfs id || exit 1"]
       interval: 30s
