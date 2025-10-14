@@ -5,10 +5,8 @@ set -e
 
 echo "Configuring IPFS CORS settings for ChimiaDAO development..."
 
-# Wait for IPFS daemon to start
-sleep 5
-
 # Configure CORS settings for local development
+# Note: ipfs config works directly on the config file, no daemon needed
 ipfs config --json API.HTTPHeaders.Access-Control-Allow-Origin '["http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:8000", "http://127.0.0.1:8000"]'
 ipfs config --json API.HTTPHeaders.Access-Control-Allow-Methods '["PUT", "POST", "GET"]'
 ipfs config --json API.HTTPHeaders.Access-Control-Allow-Headers '["Authorization"]'
