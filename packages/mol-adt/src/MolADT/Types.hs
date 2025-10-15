@@ -173,30 +173,21 @@ createMoleculeInfo mol molId = MoleculeInfo
   , systemCount = length (systems mol)
   }
 
--- Convert molecule to our Properties type (simplified)
+-- Convert molecule to our Properties type using LogPModel functions
 fromMolecule :: Molecule -> MolecularProperties
 fromMolecule mol = MolecularProperties
-  { molecularWeight = Just (fromIntegral (length (Map.keys (atoms mol)) * 12))  -- Simplified
-  , logP = Nothing  -- Will be calculated separately using LogPModel
-  , polarAtomCount = Just 0  -- Simplified
-  , surfaceArea = Just 0.0   -- Simplified
-  , bondOrderSum = Just 0.0  -- Simplified
-  , heavyAtomCount = Just (fromIntegral . length . filter isHeavyAtom . Map.elems $ atoms mol)
-  , halogenCount = Just (fromIntegral . length . filter isHalogen . Map.elems $ atoms mol)
-  , aromaticRings = Nothing  -- Could be calculated from systems
-  , rotableBonds = Just 0    -- Simplified
+  { molecularWeight = Just (realToFrac $ LM.moleculeWeight mol)
+  , logP = Nothing  -- Requires trained model parameters, available via LM.predictMolecule
+  , polarAtomCount = Just (round $ LM.heteroAtomCount mol
+                                 + LM.hydrogenBondAcceptorCount mol
+                                 + LM.hydrogenBondDonorCount mol)
+  , surfaceArea = Just (realToFrac $ LM.moleculeSurfaceArea mol)
+  , bondOrderSum = Just (realToFrac $ LM.moleculeBondOrder mol)
+  , heavyAtomCount = Just (round $ LM.heavyAtomCount mol)
+  , halogenCount = Just (round $ LM.halogenAtomCount mol)
+  , aromaticRings = Just (round $ LM.aromaticRingCount mol)
+  , rotableBonds = Just (round $ LM.rotatableBondCount mol)
   }
-  where
-    isHeavyAtom atom = case symbol (attributes atom) of
-      H -> False
-      _ -> True
-
-    isHalogen atom = case symbol (attributes atom) of
-      F -> True
-      Cl -> True
-      Br -> True
-      I -> True
-      _ -> False
 
 -- JSON instances for chemalgprog types
 

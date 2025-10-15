@@ -15,21 +15,19 @@ import qualified Data.Set as Set
 -- Import chemalgprog modules
 import Chem.Molecule (Molecule, atoms, localBonds, systems, symbol, attributes)
 import Chem.IO.SDF (readSDF)
+import qualified Chem.IO.SDF as SDF
 import Chem.Validate (validateMolecule, ValidationError, ValidationWarning)
 import SampleMolecules (water, methane, hydrogen)
 -- Properties will be calculated using our simplified approach
 
 -- Import our API types
 import MolADT.Types
+import MolADT.SMILES (parseSMILES)
 
--- Parse SDF content using chemalgprog's parser
-parseSDF :: Text -> ValidationOptions -> IO ValidationResponse
+-- Parse SDF content using chemalgprog's parser (now supports both Text and String)
+parseSDF :: String -> ValidationOptions -> IO ValidationResponse
 parseSDF sdfContent options = do
-  result <- withSystemTempFile "molecule.sdf" $ \tempPath tempHandle -> do
-    TIO.hPutStr tempHandle sdfContent
-    readSDF tempPath
-
-  case result of
+  case SDF.parseSDF sdfContent of
     Left parseError -> return ValidationResponse
       { isValid = False
       , molecule = Nothing
@@ -94,16 +92,18 @@ parseErrorToMolADTError parseError = MolADTError
 -- Main parsing function that handles different input types
 parseInput :: ValidationRequest -> IO ValidationResponse
 parseInput request = case (sdfContent request, smiles request) of
-  (Just sdf, _) -> parseSDF sdf (options request)
+  (Just sdf, _) -> parseSDF (T.unpack sdf) (options request)
   (Nothing, Just smilesStr) -> case parseKnownMolecule smilesStr (options request) of
     Just response -> return response
-    Nothing -> return ValidationResponse
-      { isValid = False
-      , molecule = Nothing
-      , properties = Nothing
-      , errors = [MolADTError "UNSUPPORTED_FORMAT" "SMILES parsing not yet implemented. Use SDF format or known molecule names." Nothing Nothing]
-      , warnings = []
-      }
+    Nothing -> case parseSMILES smilesStr of
+      Right sdfText -> parseSDF (T.unpack sdfText) (options request)
+      Left errMsg -> return ValidationResponse
+        { isValid = False
+        , molecule = Nothing
+        , properties = Nothing
+        , errors = [MolADTError "SMILES_PARSE_ERROR" errMsg Nothing (Just "SMILES_PARSING")]
+        , warnings = []
+        }
   (Nothing, Nothing) -> return ValidationResponse
     { isValid = False
     , molecule = Nothing

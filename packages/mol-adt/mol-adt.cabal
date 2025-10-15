@@ -21,6 +21,7 @@ library
     import:           warnings
     exposed-modules:  MolADT.Types,
                       MolADT.Parser,
+                      MolADT.SMILES,
                       MolADT.Validation,
                       MolADT.Properties,
                       MolADT.Reaction,

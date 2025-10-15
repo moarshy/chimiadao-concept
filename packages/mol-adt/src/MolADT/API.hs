@@ -16,9 +16,10 @@ import Control.Monad.IO.Class (liftIO)
 import Chem.Molecule (Molecule)
 import SampleMolecules (water, methane, hydrogen)
 
--- Import our types and parser
+-- Import our types and modules
 import MolADT.Types
 import MolADT.Parser (parseInput, calculateMolecularProperties)
+import MolADT.Reaction (analyzeReaction)
 
 -- Define the API using Servant's type-level DSL
 type MolADTAPI =
@@ -86,18 +87,10 @@ propertiesHandler request = do
     , calculationTime = calculationTime
     }
 
--- Reaction analysis handler (placeholder implementation)
+-- Reaction analysis handler - now fully implemented
 reactionAnalysisHandler :: ReactionAnalysisRequest -> Handler ReactionAnalysisResponse
 reactionAnalysisHandler request = do
-  -- Simplified implementation - in practice would use chemalgprog's reaction analysis
-  return ReactionAnalysisResponse
-    { reactionResponseId = "analyzed-reaction"
-    , isBalanced = False  -- Would implement proper balancing check
-    , atomConservation = Map.empty
-    , feasibilityScore = Nothing
-    , mechanismHints = ["Analysis not yet fully implemented"]
-    , analysisErrors = [MolADTError "NOT_IMPLEMENTED" "Detailed reaction analysis not yet implemented" Nothing Nothing]
-    }
+  liftIO $ analyzeReaction request
 
 -- Sample molecules handler
 samplesHandler :: Handler [MoleculeInfo]
