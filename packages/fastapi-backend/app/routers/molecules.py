@@ -160,7 +160,7 @@ async def quick_validate_molecule(
         # For quick validation, return a more lenient error response
         return MoleculeValidationResult(
             is_valid=False,
-            errors={"validation_error": str(e)}
+            errors=[{"errorCode": "VALIDATION_ERROR", "errorMessage": str(e)}]
         )
 
 

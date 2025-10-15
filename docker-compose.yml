@@ -78,6 +78,7 @@ services:
       - PORT=3001
       - LOG_LEVEL=INFO
       - CARDANO_NETWORK=testnet
+      - MOL_ADT_URL=http://mol-adt:3002
       # Fix Unicode encoding issues
       - LANG=C.UTF-8
       - LC_ALL=C.UTF-8
@@ -95,6 +96,7 @@ services:
     depends_on:
       - postgres
       - ipfs
+      - mol-adt
 
   # FastAPI Backend Service (Python)
   fastapi-backend:

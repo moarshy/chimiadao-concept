@@ -119,9 +119,18 @@ async def check_service_health(service_url: str, service_name: str) -> Dict[str,
 async def check_ipfs_health() -> Dict[str, Any]:
     """Check IPFS node connectivity."""
     try:
-        # Try to connect to IPFS API
+        # Try to connect to IPFS API - use Docker service name
+        ipfs_url = settings.ipfs_api_url
+        # Convert multiaddr format to HTTP URL if needed
+        if ipfs_url.startswith("/ip4/"):
+            # Extract host and port from multiaddr format: /ip4/ipfs/tcp/5001
+            parts = ipfs_url.split("/")
+            host = parts[2] if len(parts) > 2 else "ipfs"
+            port = parts[4] if len(parts) > 4 else "5001"
+            ipfs_url = f"http://{host}:{port}"
+
         async with httpx.AsyncClient(timeout=5.0) as client:
-            response = await client.post(f"http://127.0.0.1:5001/api/v0/version")
+            response = await client.post(f"{ipfs_url}/api/v0/version")
             if response.status_code == 200:
                 version_data = response.json()
                 return {

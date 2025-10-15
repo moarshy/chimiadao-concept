@@ -1,7 +1,7 @@
 """Molecule model for chemical structure representation."""
 
 from datetime import datetime
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 from sqlmodel import SQLModel, Field, Column, JSON
 import uuid
 
@@ -87,7 +87,7 @@ class MoleculeValidation(SQLModel):
 class MoleculeValidationResult(SQLModel):
     """Molecule validation response schema."""
     is_valid: bool
-    errors: Optional[Dict[str, Any]] = None
+    errors: Optional[List[Dict[str, Any]]] = None
     properties: Optional[Dict[str, Any]] = None
     molecular_formula: Optional[str] = None
     molecular_weight: Optional[float] = None
